@@ -1,0 +1,24 @@
+<div class="row" *ngIf="getposts.length > 0; else nopost">
+    <div class="col-md-4 mt-5" *ngFor="let post of getposts; let i = index ; trackBy : trackByFun">
+        <div class="post">
+            <mat-card class="h-100">
+                <div class="card-header">
+                    <h4>{{post.title}}</h4>
+                </div>
+                <div class="card-body">
+                    <p>{{post.body}}</p>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button (click)="onEdit(post)"  mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                    <button (click)="onRemove(post.id)" mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+                    
+                </div>
+
+            </mat-card>
+        </div>
+
+    </div>
+</div>
+<ng-template #nopost>
+    <p class="alert alert-info">No Post Added Yet !!</p>
+</ng-template>
